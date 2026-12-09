@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성향글</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+/* ▼ 색상 · 글자 설정 (여기 값만 바꿔도 됩니다) ▼ */
+--bg:#ffffff;--ink:#1c1c1c;--mute:#9a9a9a;--num:#b5b5b5;--numon:#3a3a3a;--ring:#b9b9b9;--card:#ffffff;--cardline:#d9d9d9;--hl:#d6d6d6;
+--track:-0.025em;--lead:1.4;
+/* ▲ ─────────────────────────────── ▲ */
+--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+--disp:"Archivo Black",Impact,"Arial Black",sans-serif;--ease:cubic-bezier(.5,0,.2,1);--dur:.4s;--R:620px;--x0:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);touch-action:none;letter-spacing:var(--track);line-height:var(--lead)}
+#canvas{position:fixed;left:50%;top:50%;width:520px;height:900px;background:var(--bg)}
+.head{position:absolute;left:0;right:0;top:0;height:96px;background:var(--bg)}
+.logo{padding:16px 20px;font-family:var(--disp);font-size:20px;line-height:1.05;letter-spacing:-.02em}
+.logo small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:var(--track);margin-top:6px}
+#stage{position:absolute;left:0;right:0;top:96px;bottom:0}
+h1{position:absolute;left:20px;top:18px;font-size:22px;font-weight:500;line-height:1.2;letter-spacing:-.04em;z-index:2}
+#wheel{position:absolute;left:calc(var(--x0) - var(--R));top:402px;width:0;height:0;transform:rotate(calc(var(--w,0)*1deg));transition:transform var(--dur) var(--ease)}
+.ring{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);border:1px solid var(--ring);border-radius:50%}
+.ring.in{transform:scale(.9);border:1px dashed var(--cardline);opacity:.6}
+.node{position:absolute;left:0;top:0;width:0;height:0;transform:rotate(calc(var(--a)*1deg)) translateX(var(--R))}
+.hole{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;border:1px solid var(--ring);background:var(--bg)}
+.node.f{cursor:pointer}
+.node.f .hole{left:-8px;top:-8px;width:16px;height:16px;border-color:var(--num);transition:.25s}
+.node.f .hole::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--num);transition:.25s}
+.node.f.on .hole{background:var(--numon);border-color:var(--numon)}.node.f.on .hole::after{background:var(--bg)}
+.lab{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(calc((var(--a) + var(--w))*-1deg));transition:transform var(--dur) var(--ease)}
+.lab b{position:absolute;left:22px;top:0;transform:translateY(-50%);font-family:var(--disp);font-weight:400;font-size:40px;line-height:1;letter-spacing:0;color:var(--num);opacity:.55;transition:color .25s,opacity .25s}
+.node.on .lab b{color:var(--numon);opacity:1}
+#cards{position:absolute;left:178px;top:402px;width:324px;height:0}
+.pop{position:absolute;left:0;top:0;width:100%;max-height:560px;overflow:auto;background:var(--card);border:1px solid var(--cardline);box-shadow:0 10px 32px rgba(0,0,0,.1);padding:16px 18px 20px;transform:translateY(-50%) translateY(26px);opacity:0;pointer-events:none;transition:opacity .2s,transform .4s var(--ease);touch-action:pan-y}
+.pop.up{transform:translateY(-50%) translateY(-26px)}
+.pop.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition:opacity .3s .1s,transform .4s .05s var(--ease)}
+.fig{font-size:9px;color:var(--mute)}
+.pop h3{font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1.15;margin:2px 0 12px}
+.lb{font-size:8.5px;color:var(--mute);margin-bottom:6px}
+.notice{font-size:11.5px;padding-bottom:10px;border-bottom:1px solid var(--cardline);margin-bottom:14px}
+.row{margin-bottom:9px;line-height:1.35}
+.hd{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.hd span{font-weight:400;font-size:10px;color:var(--mute)}
+.it{font-size:12px;display:flex;flex-wrap:wrap;gap:0 9px}.it em{font-style:normal}
+b{font-weight:700}
+mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 92%/0% .4em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s var(--ease) .35s}
+.pop.on mark{background-size:100% .4em}
+.row.hr{padding:6px 0;line-height:0}.row.hr i{display:block;border-top:1px solid var(--cardline)}
+.fold{border-top:1px solid var(--cardline);border-bottom:1px solid var(--cardline);margin:10px 0}
+.fh{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:700;padding:7px 0;cursor:pointer}
+.fa{flex:none;width:16px;height:16px;margin-top:1px;border:1px solid var(--ring);display:grid;place-items:center;font-size:12px;line-height:1;font-weight:400;color:var(--mute);transition:transform .3s var(--ease)}
+.fold.open .fa{transform:rotate(45deg)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.fb>div{overflow:hidden;min-height:0}.fi{font-size:12px;padding:0 0 9px 24px}
+.fold.open .fb,.editing .fold .fb{grid-template-rows:1fr}
+.hd>span{margin-left:auto}
+.notice.nl0{border-bottom:0;padding-bottom:0}
+.pop,h1,.logo{word-break:break-all;overflow-wrap:anywhere}
+html:not(.editing) :is(#ttl,#sbt,.fig,.pop h3,.lb,.notice,.hd>div,.hd>span,.it,.ft,.fi):empty,html:not(.editing) .ex{display:none}
+.ctl{position:absolute;left:20px;bottom:18px;display:flex;gap:8px;z-index:3}
+.ctl button{width:30px;height:30px;background:var(--bg);border:1px solid var(--cardline);cursor:pointer;font-size:13px;color:var(--ink)}
+.ctl button:hover:not(:disabled){background:var(--ink);color:var(--bg)}.ctl button:disabled{opacity:.3;cursor:default}
+.cnt{position:absolute;right:20px;bottom:26px;font-family:var(--disp);font-size:11px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){:root{--dur:.01s}.pop,.pop.on,mark{transition:none}}
+</style>
+</head>
+<body>
+<div id="canvas">
+  <div class="head"><div class="logo" id="lg"></div></div>
+  <div id="stage">
+    <h1 id="ttl"></h1>
+    <div id="wheel"></div>
+    <div id="cards"></div>
+    <div class="ctl"><button id="prev" aria-label="이전">↑</button><button id="next" aria-label="다음">↓</button></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+</div>
+<script>
+/* 내용 데이터 (고칠 때는 에디터에서 다시 만드는 것을 추천) */
+const CFG={"logo":"sincevalentine","sub":"[ protect account ]","title":"","scale":0.78,"step":15,"secs":[{"fig":"FIG. 01 / INFO","title":"INFO","notice":"**바다**** **외 타 호칭에 반응 X\n\n==① 어린 신인데 키워주시죠 **제현오**==\n② 너희들은 변호됐다 **차주한**\n디폴트 동담 거부 극온리 성향이나 **해당 계정에 한해 배려 불필요**","nl":"NOTICE (1)","ll":"NOTICE (2)","groups":[{"head":"","handle":"","items":["드림보다 유사 성향에 더 가깝습니다 소유성 발언 多 추가로 단순 호감 발언을 차치하고 작품 완독 여부와 관계없이 ==타인에게로부터 발화되는 제현오 정실성 발언==에 면역이 없습니다 **뒷정실 발현하지 마시고 사전 블락 부탁드립니다**"]},{"head":"","handle":"","items":[]},{"type":"fold","head":"","text":""}]},{"fig":"FIG. 02 / CAUTION","title":"CAUTION","notice":"모든 계정을 무관하고 연결 후 새롭게 발생하는 유사성 문제에 상당히 민감합니다 의도 유무와 무관하게 불편함 느낄 경우 친분에 상관하지 않고 모두 정리합니다\n\n언행에 선을 두지 않으며 **불호 발언 내지 험한 언사**가 트윗의 대부분을 차지합니다 고로 ==어떠한 경우에도 유출하지 마세요== 수시로 에고 서치하나 혹여 모르니 급한 일의 경우 직멘 부탁드립니다\n\n해당 계정과의 연결 해제 시 사담계 등 기타 계정 또한 연결 재고해 주시길 바랍니다 **후에 무슨 일이 있어도 제 개인정보 유출하고 다니지 마시고 퍼날도 하지 마세요 **피차 피곤한 일 만들지 맙시다","nl":"intro (1)","ll":"intro (2)","groups":[{"head":"","handle":"","items":["다른 제현오 드림러와 삐계 내지 그에 준하는 계정 맞팔로우인 상태에서 해당 계정과 연결하지 마세요** 적발 시 친분 무관 블락**"]}]},{"fig":"FIG. NG","title":"X","notice":"거주지 유추 및 스토킹, 견제 내지 2차 가해 목적 사찰, 기존 외 장르계 외 비상식적인 선에서의 모든 행동 싫어합니다\n\n캐릭터를 논하지 않고 ==무지성 동성애자 해석==에 상당한 거부감 가지고 있으며 추천 타임라인에 뜰 때마다 부정적인 언행 (=취좆) 꺼내므로 불편하실 경우 미리 연결 재고해 주세요\n\n타인의 애정도를 함부로 재단해서는 안 된다는 것을 알고 있으나 키링 드림 및 보여주기식 드림은 판단 하에 정리합니다 특히 어신키 내지 변호됨 드림에서 느껴질 경우 블락으로 대응 **분량 없는 캐릭터 가지고 선점하려고 억드림 발악하지 마세요**\n\n해당 계정에서 올라오는 개인정보 믿으시나 마시나 제 알바 아니고 남한테 과시하려는 것도 아니니 혼자 피해의식 가지고 학벌통 온다 부류의 트윗 제 면전에 대고 하지 마세요","nline":false,"nl":"","ll":"","groups":[{"head":"","handle":"","items":[]}]}]};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=s=>String(s).trim()===""?"":esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\n/g,"<br>");
+const p2=i=>String(i).padStart(2,"0");
+const D=CFG.secs,n=D.length,STEP=CFG.step,SLOTS=Math.floor(360/STEP),cv=$("#canvas"),wheel=$("#wheel"),cards=$("#cards");let idx=Math.max(0,Math.min(n-1,CFG.start|0)),lock=false;
+$("#lg").innerHTML='<span id="lgt">'+fmt(CFG.logo)+'</span><small id="sbt">'+fmt(CFG.sub)+"</small>";$("#ttl").innerHTML=fmt(CFG.title);
+wheel.innerHTML='<div class="ring"></div><div class="ring in"></div>'+Array.from({length:SLOTS},(_,i)=>{const f=i<n;
+  return `<div class="node ${f?"f":""}" style="--a:${i*STEP}" ${f?`data-go="${i}"`:""}><span class="hole"></span>${f?`<div class="lab"><b>${p2(i+1)}</b></div>`:""}</div>`}).join("");
+cards.innerHTML=D.map(d=>`<div class="pop"><div class="fig">${fmt(d.fig)}</div><h3>${fmt(d.title)}</h3><div class="lb">${fmt(d.nl==null?"NOTICE":d.nl)}</div><div class="notice${d.nline===false?" nl0":""}">${fmt(d.notice)}</div><div class="lb">${fmt(d.ll==null?"LIST":d.ll)}</div>
+  ${d.groups.map(g=>g.type==="hr"?'<div class="row hr"><i></i></div>':g.type==="fold"?`<div class="row fold"><div class="fh"><span class="fa">+</span><span class="ft">${fmt(g.head)}</span></div><div class="fb"><div><div class="fi">${fmt(g.text)}</div></div></div></div>`:`<div class="row"><div class="hd"><div>${fmt(g.head)}</div><span>${fmt(g.handle)}</span></div><div class="it">${g.items.map(t=>`<em>${fmt(t)}</em>`).join("")}</div></div>`).join("")}</div>`).join("");
+document.querySelectorAll(".row:not(.hr)").forEach(r=>{const t=[...r.querySelectorAll(".hd>div,.hd>span,.it,.ft,.fi")].map(e=>e.textContent).join("").trim();if(!t)r.classList.add("ex")});
+let bw=innerWidth,bh=innerHeight;
+function fit(){const a=document.activeElement;if(innerWidth===bw&&innerHeight<bh&&a&&a.isContentEditable)return;bw=innerWidth;bh=innerHeight;
+  cv.style.transform=`translate(-50%,-50%) scale(${Math.min(bw/520,bh/900)*CFG.scale})`}
+function render(){
+  wheel.style.setProperty("--w",-idx*STEP);
+  wheel.querySelectorAll(".node.f").forEach((e,i)=>e.classList.toggle("on",i===idx));
+  cards.querySelectorAll(".pop").forEach((e,i)=>{e.classList.toggle("on",i===idx);e.classList.toggle("up",i<idx);if(i===idx)e.scrollTop=0});
+  $("#prev").disabled=idx===0;$("#next").disabled=idx===n-1;$("#cnt").textContent=p2(idx+1)+" / "+p2(n);
+}
+function go(i){if(i>=0&&i<n&&i!==idx){idx=i;render()}}
+function step(d){if(lock)return;const t=idx+d;if(t<0||t>=n)return;lock=true;go(t);setTimeout(()=>lock=false,380)}
+addEventListener("resize",fit);fit();render();
+addEventListener("wheel",e=>{const p=e.target.closest(".pop");if(p&&p.scrollHeight>p.clientHeight)return;if(Math.abs(e.deltaY)>6)step(e.deltaY>0?1:-1)},{passive:true});
+let ty=null,inPop=false;
+addEventListener("touchstart",e=>{inPop=!!e.target.closest(".pop");ty=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(ty===null||inPop)return;const d=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(d)>35)step(d<0?1:-1)},{passive:true});
+addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="PageDown")step(1);if(e.key==="ArrowUp"||e.key==="PageUp")step(-1)});
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(+g.dataset.go);const f=e.target.closest(".fh");if(f&&!e.target.closest("[contenteditable]"))f.parentElement.classList.toggle("open")});
+</script>
+</body>
+</html>
